@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "dwazenleven",
+    "kind": "independent",
+    "title": {
+      "en": "Dwazenleven (A Fool’s Life)",
+      "nl": "Dwazenleven"
+    },
+    "instrumentation": {
+      "en": "Piano and cello",
+      "nl": "Piano en cello"
+    },
+    "description": {
+      "en": "A duet for piano and cello, with a full score, separate parts and a demo.",
+      "nl": "Een duet voor piano en cello, met een volledige partituur, losse partijen en een demo."
+    },
+    "order": 10,
+    "credits": [
+      {
+        "name": "Aidan Wyber",
+        "role": {
+          "en": "Composer",
+          "nl": "Componist"
+        }
+      }
+    ],
+    "links": [],
+    "scores": [
+      {
+        "file": "Piano en cello - Dwazenleven.pdf",
+        "title": {
+          "en": "Dwazenleven (A Fool’s Life)",
+          "nl": "Dwazenleven"
+        },
+        "composer": "Aidan Wyber",
+        "part": "all",
+        "pages": 3,
+        "recording": "Piano en cello - Dwazenleven.mp3"
+      },
+      {
+        "file": "Piano en cello - Dwazenleven-Piano.pdf",
+        "title": {
+          "en": "Piano part",
+          "nl": "Pianopartij"
+        },
+        "composer": "Aidan Wyber",
+        "part": "part",
+        "pages": 2,
+        "instrument": {
+          "en": "Piano",
+          "nl": "Piano"
+        }
+      },
+      {
+        "file": "Piano en cello - Dwazenleven-Violoncello.pdf",
+        "title": {
+          "en": "Cello part",
+          "nl": "Cellopartij"
+        },
+        "composer": "Aidan Wyber",
+        "part": "part",
+        "pages": 1,
+        "instrument": {
+          "en": "Cello",
+          "nl": "Cello"
+        }
+      }
+    ],
+    "image": "Piano en cello - Dwazenleven.webp"
+  },
+  {
+    "slug": "etudes-voor-cello",
+    "kind": "independent",
+    "title": {
+      "en": "Études for cello",
+      "nl": "Études voor cello"
+    },
+    "instrumentation": {
+      "en": "Cello",
+      "nl": "Cello"
+    },
+    "description": {
+      "en": "These études began when I started learning to play the cello. From the outset, I wrote exercises for my own practice, bringing playing and composing together. The collection explores different positions, articulations, harmonics, bowing techniques and dynamics.",
+      "nl": "Deze études ontstonden toen ik cello begon te leren spelen. Vanaf het begin schreef ik oefeningen voor mijn eigen studie, waarin spelen en componeren samenkomen. De verzameling verkent verschillende posities, articulaties, flageoletten, strijktechnieken en dynamiek."
+    },
+    "order": 20,
+    "credits": [
+      {
+        "name": "Aidan Wyber",
+        "role": {
+          "en": "Composer",
+          "nl": "Componist"
+        }
+      }
+    ],
+    "links": [],
+    "scores": [
+      {
+        "file": "Études voor cello.pdf",
+        "title": {
+          "en": "Études voor cello",
+          "nl": "Études voor cello"
+        },
+        "composer": "Aidan Wyber",
+        "part": "all",
+        "pages": 15,
+        "recording": "Études voor cello.mp3"
+      }
+    ],
+    "image": "Études voor cello.webp"
+  },
+  {
+    "slug": "duetten-voor-twee-cellos",
+    "kind": "independent",
+    "title": {
+      "en": "Duets for two cellos",
+      "nl": "Duetten voor twee cello’s"
+    },
+    "instrumentation": {
+      "en": "Two cellos",
+      "nl": "Twee cello’s"
+    },
+    "description": {
+      "en": "Two duets for cello, <em>Into the Future</em> and <em>The Droopness</em>, collected in one score.",
+      "nl": "Twee celloduetten, <em>De Toekomst In</em> en <em>De Zakte</em>, gebundeld in een partituur."
+    },
+    "order": 30,
+    "credits": [
+      {
+        "name": "Aidan Wyber",
+        "role": {
+          "en": "Composer",
+          "nl": "Componist"
+        }
+      }
+    ],
+    "links": [],
+    "scores": [
+      {
+        "file": "Duetten voor twee cellos.pdf",
+        "title": {
+          "en": "Duets for two cellos",
+          "nl": "Duetten voor twee cello’s"
+        },
+        "composer": "Aidan Wyber",
+        "part": "all",
+        "pages": 3
+      }
+    ],
+    "image": "Duetten voor twee cellos.webp"
+  }
+]

@@ -1,0 +1,24 @@
+# Draft metadata. Review the description before deploying.
+title: &id001
+  en: Duets for two cellos
+  nl: Duetten voor twee cello’s
+credits:
+  - name: Aidan Wyber
+    role:
+      en: Composer
+      nl: Componist
+instrumentation:
+  en: Two cellos
+  nl: Twee cello’s
+description:
+  en: Two duets for cello, <em>Into the Future</em> and <em>The Droopness</em>, collected in one score.
+  nl: Twee celloduetten, <em>De Toekomst In</em> en <em>De Zakte</em>, gebundeld in een partituur.
+links: []
+thumbnail: Duetten voor twee cellos.pdf
+scores:
+  - file: Duetten voor twee cellos.pdf
+    title: *id001
+    composer: Aidan Wyber
+    part: all
+    pages: 3
+order: 30

@@ -17,8 +17,13 @@ const types = {
 	'.woff': 'font/woff',
 	'.woff2': 'font/woff2',
 	'.mp3': 'audio/mpeg',
+	'.wav': 'audio/wav',
+	'.ogg': 'audio/ogg',
+	'.m4a': 'audio/mp4',
+	'.flac': 'audio/flac',
 	'.mp4': 'video/mp4',
 	'.pdf': 'application/pdf',
+	'.zip': 'application/zip',
 };
 createServer((request, response) => {
 	const url = new URL(request.url, 'http://localhost');
@@ -49,7 +54,7 @@ createServer((request, response) => {
 	const found = existsSync(file) && statSync(file).isFile();
 	if (!found) file = resolve(root, '404.html');
 	// Native audio/video controls need byte ranges for duration and seeking.
-	if (found && ['.mp3', '.mp4'].includes(extname(file))) {
+	if (found && /^(audio|video)\//.test(types[extname(file)] ?? '')) {
 		const size = statSync(file).size;
 		const headers = { 'content-type': types[extname(file)], 'accept-ranges': 'bytes' };
 		let start = 0;

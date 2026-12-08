@@ -14,28 +14,10 @@ export interface Project {
 	sample?: boolean;
 }
 
-// Published score works first; editable samples below are withheld from the catalogue.
+// MuseScore imports live in score-projects.json. Editable samples below are withheld from the catalogue.
 // Copy is keyed by id in src/locales/{nl,en}.ts. Years are omitted until known.
 // Local file paths are relative to public/assets/.
 export const projects: Project[] = [
-	{
-		id: 'de-toekomst-in',
-		slug: 'de-toekomst-in',
-		kind: 'independent',
-		image: 'scores/Two Cellos - De toekomst in.webp',
-		score: 'scores/Two Cellos - De toekomst in.pdf',
-		audio: 'scores/Two Cellos - De toekomst in.mp3',
-		scorePages: 2,
-	},
-	{
-		id: 'etudes-voor-cello',
-		slug: 'etudes-voor-cello',
-		kind: 'independent',
-		image: 'scores/Études voor cello.webp',
-		score: 'scores/Études voor cello.pdf',
-		audio: 'scores/Études voor cello.mp3',
-		scorePages: 13,
-	},
 	{
 		id: '01',
 		kind: 'independent',

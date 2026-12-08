@@ -23,7 +23,7 @@ The static build output is **`docs/`**. GitHub Actions builds and deploys that d
 
 Blank profiles, portrait and verification codes are omitted. Add `portrait.jpg` to `public/assets/`, set `site.portrait`, then rebuild. The confirmed public contact is configured in `site.email`.
 
-Published scores are configured in `src/data/projects.ts`, with bilingual copy in `src/locales/`. Keep the original PDFs in `public/assets/scores/`; generate uncropped first-page WebP previews with `python scripts/generate-score-previews.py` (requires PyMuPDF and Pillow). Preview geometry is A4 portrait, separate from square release covers. Sample projects remain editable in the data but are withheld from the public catalogue.
+Published MuseScore scores are imported from YAML and exports as described below. Sample projects remain editable in `src/data/projects.ts` and are withheld from the public catalogue.
 
 Set a score project's `audio` path to its MP3 demo to show a native HTML player and a demo download button beside the score link on the homepage and detail page. Players use localized labels, defer loading until interaction, and pause other local media when played. `ScoreDemo.svelte` provides the shared understated layout. The local preview server supports byte ranges for audio/video duration and seeking.
 
@@ -51,11 +51,19 @@ Service buttons are circular and ordered Spotify, Apple Music, YouTube Music, th
 
 ## Add a composition or commissioned score
 
+Export the PDFs and optional recordings into `G:\My Drive\2 Areas\Sheet Music\MuseScore\Build to aidanwyber.xyz`. Add one `<project-slug>.yaml` per project, following the [Dwazenleven example](src/data/score-metadata/dwazenleven.yaml). Keep the YAML, PDFs and audio in the same folder. Use `part: all` for a full score or `part: part` with `instrument` for a part. Set `thumbnail` to the filename of the score whose first page should appear as the preview. Text fields in the example with `en` and `nl` entries also accept a single shared string. `kind` defaults to `independent` and can be set to `commissioned`. Use `order` to set the display order, with smaller numbers first. Projects without an order follow alphabetically by slug.
+
+Install the local import dependencies with `python -m pip install PyYAML PyMuPDF Pillow`. Use `npm run sync:scores` to import manually or `npm run sync:scores -- "path/to/export-folder"` for another folder. `npm run build` imports before building when the default folder is available or `MUSESCORE_SOURCE` is set. CI builds from the committed snapshot when the drive is unavailable. Commit `src/data/score-projects.json`, the copied YAML in `src/data/score-metadata/` and updated files in `public/assets/scores/` together. The import checks every PDF page count and referenced filename before updating the snapshot.
+
+For a project maintained directly in the website source, use the manual workflow below.
+
 Add an entry to `src/data/projects.ts` with a descriptive `slug`, `sample: false`, factual year/media and `kind: 'independent'` or `'commissioned'`. Add the corresponding title, description, role and optional instrumentation/image alt text under its ID in both locale files. This publishes the reusable detail page and MusicComposition schema. Entries marked `sample: true` remain labelled examples on the portfolio and never become indexable project pages or structured-data claims.
 
 The generative album also describes its actual custom Python composition system as a CreativeWork. It is not described as AI-generated music. No ratings, reviews, awards, clients or commissions are fabricated.
 
 ## Assets
+
+Run `npm run sync:fourier` after packaging a new Fourier VST release. It selects the highest Windows x64 version in the sibling `Fourier-VST/build/distribution` folder and copies it into `public/assets/downloads/fourier/`. To use another distribution folder, run `npm run sync:fourier -- "path/to/distribution"`. Commit the ZIP and the generated `release.json` together. The Custom tools card and Fourier project page load the download label and URL from that manifest at build time. Earlier ZIPs keep their versioned URLs.
 
 Below-the-fold imagery is lazy-loaded with dimensions; album covers use 400px/800px WebP sources with their JPG fallback. Optional regeneration scripts require Python/Pillow:
 

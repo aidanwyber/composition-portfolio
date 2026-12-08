@@ -2,10 +2,12 @@
 	import Shell from '#components/Shell';
 	import Seo from '#components/Seo';
 	import Scores from '#components/Scores';
-	import { workList } from '#lib/catalog';
+	import { workList, workPath } from '#lib/catalog';
 	import WorkCollection from '#components/WorkCollection';
 	import Albums from '#components/Albums';
 	import Image from '#components/Image';
+	import FourierDownload from '#components/FourierDownload';
+	import { fourier } from '#data/fourier';
 	import { site } from '#data/site';
 	import { media } from '#lib/media';
 	let { data } = $props();
@@ -29,6 +31,7 @@
 						<a class="text-link" href="#releases">{copy.releases.title} <span aria-hidden="true">↓</span></a>
 						<a class="text-link" href="#scores">{copy.scores.title} <span aria-hidden="true">↓</span></a>
 					{/if}
+					<a class="text-link" href="#tools">{copy.fourier.section} <span aria-hidden="true">↓</span></a>
 				</div>
 			</div>
 		</section>
@@ -49,6 +52,25 @@
 				</div>
 				<Albums {copy} lang={data.lang} />
 				<Scores {copy} lang={data.lang} />
+				<section class="catalogue-group" id="tools" aria-labelledby="tools-heading">
+					<h3 class="catalogue-subheading" id="tools-heading">{copy.fourier.section}</h3>
+					<div class="work-collection">
+						<article class="work-entry" id={fourier.slug} aria-labelledby="fourier-heading">
+							<a class="work-artwork tool-artwork" href={workPath(data.lang, fourier.slug)} aria-label={fourier.title}>
+								<Image file={fourier.image} alt={copy.fourier.imageAlt} width={fourier.width} height={fourier.height} className="detail-image" />
+							</a>
+							<div class="work-info">
+								<div class="work-heading">
+									<h4 id="fourier-heading"><a href={workPath(data.lang, fourier.slug)}>{fourier.title}</a></h4>
+								</div>
+								<p class="work-description">{copy.fourier.description}</p>
+								{#if data.fourierRelease}
+									<div class="album-links"><FourierDownload release={data.fourierRelease} label={copy.fourier.download} /></div>
+								{/if}
+							</div>
+						</article>
+					</div>
+				</section>
 			</section>
 			<section class="about" id="about" aria-labelledby="about-heading">
 				<h2 class="eyebrow" id="about-heading">{copy.about.title}</h2>
@@ -73,3 +95,7 @@
 		</div>
 	</main>
 </Shell>
+
+<style>
+	.tool-artwork { aspect-ratio: auto; }
+</style>

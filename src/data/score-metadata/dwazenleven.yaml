@@ -1,0 +1,41 @@
+# Draft metadata. Review the description before deploying.
+title: &id001
+  en: Dwazenleven (A Fool’s Life)
+  nl: Dwazenleven
+credits:
+  - name: Aidan Wyber
+    role:
+      en: Composer
+      nl: Componist
+instrumentation:
+  en: Piano and cello
+  nl: Piano en cello
+description:
+  en: A duet for piano and cello, with a full score, separate parts and a demo.
+  nl: Een duet voor piano en cello, met een volledige partituur, losse partijen en een demo.
+links: []
+thumbnail: Piano en cello - Dwazenleven.pdf
+scores:
+  - file: Piano en cello - Dwazenleven.pdf
+    title: *id001
+    composer: Aidan Wyber
+    part: all
+    pages: 3
+    recording: Piano en cello - Dwazenleven.mp3
+  - file: Piano en cello - Dwazenleven-Piano.pdf
+    title:
+      en: Piano part
+      nl: Pianopartij
+    composer: Aidan Wyber
+    part: part
+    pages: 2
+    instrument: Piano
+  - file: Piano en cello - Dwazenleven-Violoncello.pdf
+    title:
+      en: Cello part
+      nl: Cellopartij
+    composer: Aidan Wyber
+    part: part
+    pages: 1
+    instrument: Cello
+order: 10

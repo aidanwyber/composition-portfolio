@@ -67,32 +67,31 @@ export const nl: Copy = {
 		still: 'Projectbeeld',
 		videoLabel: 'Video',
 	},
+	fourier: {
+		section: 'Eigen tools',
+		category: 'Softwaresynthesizer',
+		download: 'Download',
+		format: 'Bevat een VST3-plug-in voor muzieksoftware en een zelfstandig programma voor Windows x64.',
+		imageAlt: 'Fourier-interface met klanklagen, golfvormeditor, script en frequentieweergave',
+		description:
+			'Fourier is een softwaresynthesizer die ik heb gebouwd om zelf klanken te maken. Elke noot bestaat uit maximaal 40 klanklagen die samen één geluid vormen.',
+		details: [
+			'Teken twee golfvormen om de klank vorm te geven. Bepaal vervolgens per laag hoe die vormen mengen, waar de laag in het stereobeeld klinkt en hoe die opkomt en uitklinkt. Begin met een preset, stel de knoppen zelf in of schrijf een kort script om de klank tijdens het spelen te laten veranderen.',
+		],
+	},
 	scores: {
+		all: 'Volledige partituur',
+		part: 'Partij',
+		viewAll: 'Bekijk alle partituren',
 		downloadDemo: 'Download demo',
 		demo: 'Luister naar de demo',
 		title: 'Partituren',
 		preview: 'Eerste pagina van de partituur',
+		page: 'pagina',
 		pages: 'pagina’s',
 		newTab: 'Opent in een nieuw tabblad',
 	},
 	projects: {
-		'etudes-voor-cello': {
-			title: 'Études voor cello',
-			description:
-				'Deze études ontstonden toen ik cello begon te leren spelen. Vanaf het begin schreef ik oefeningen voor mijn eigen studie, waarin spelen en componeren samenkomen. De verzameling verkent verschillende posities, articulaties, flageoletten, strijktechnieken en dynamiek.',
-			category: 'Partituur',
-			instrumentation: 'Cello',
-			role: 'Componist',
-		},
-		'de-toekomst-in': {
-			title: 'De toekomst in',
-			description:
-				'Een compositie voor twee cello’s die het gevoel verklankt van vooruitgaan in de tijd.',
-			category: 'Partituur',
-			instrumentation: 'Twee cello’s',
-			role: 'Componist',
-		},
-
 		'01': {
 			title: 'Instrumentale studie',
 			description:
@@ -202,7 +201,7 @@ export const nl: Copy = {
 			{
 				id: 'scores',
 				question: 'Kan ik partituren bekijken?',
-				answer: 'Ja. Je kunt op deze website een aantal partituren van Aidan Wyber gratis bekijken, waaronder Études voor cello en De toekomst in. Bij elke partituur vind je de bezetting en het aantal pagina’s. Met de knop Bekijk partituur open je de PDF in een nieuw tabblad.',
+				answer: 'Ja. Je kunt op deze website een aantal partituren van Aidan Wyber gratis bekijken. Op de projectpagina’s vind je de bezetting, het aantal pagina’s en eventuele losse partijen. Elke partituur opent als PDF in een nieuw tabblad.',
 				target: 'scores',
 				link: 'Bekijk de partituren',
 			},

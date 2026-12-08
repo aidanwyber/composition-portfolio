@@ -1,0 +1,32 @@
+title:
+  en: Études for cello
+  nl: Études voor cello
+credits:
+  - name: Aidan Wyber
+    role:
+      en: Composer
+      nl: Componist
+instrumentation:
+  en: Cello
+  nl: Cello
+description:
+  en:
+    These études began when I started learning to play the cello. From the outset, I wrote exercises
+    for my own practice, bringing playing and composing together. The collection explores different positions,
+    articulations, harmonics, bowing techniques and dynamics.
+  nl:
+    Deze études ontstonden toen ik cello begon te leren spelen. Vanaf het begin schreef ik oefeningen
+    voor mijn eigen studie, waarin spelen en componeren samenkomen. De verzameling verkent verschillende
+    posities, articulaties, flageoletten, strijktechnieken en dynamiek.
+links: []
+thumbnail: Études voor cello.pdf
+scores:
+  - file: Études voor cello.pdf
+    title:
+      en: Études voor cello
+      nl: Études voor cello
+    composer: Aidan Wyber
+    part: all
+    pages: 15
+    recording: Études voor cello.mp3
+order: 20

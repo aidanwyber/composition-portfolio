@@ -4,6 +4,7 @@ import { locales, type Language } from '#locales';
 import { externalLink, media } from './media';
 import { workList, workPath, type Work } from './catalog';
 import { faqItems } from './faq';
+import { withoutEmphasis } from './emphasis';
 
 export const absolute = (path: string) => new URL(path, site.url).href;
 const personId = absolute('/#aidan-wyber');
@@ -12,10 +13,10 @@ const workId = (slug: string) => absolute(`/#work-${slug}`);
 
 function workEntity(work: Work, lang: Language) {
 	return {
-		'@type': work.kind === 'album' ? 'MusicAlbum' : 'MusicComposition',
+		'@type': work.kind === 'software' ? 'SoftwareApplication' : work.kind === 'album' ? 'MusicAlbum' : 'MusicComposition',
 		'@id': workId(work.slug),
 		'name': work.title,
-		'description': work.description,
+		'description': withoutEmphasis(work.description),
 		...(work.UPC ?
 			{
 				identifier: {
@@ -34,7 +35,7 @@ function workEntity(work: Work, lang: Language) {
 					String(work.year),
 			}
 		:	{}),
-		'genre': work.genres.split(' / '),
+		...(work.kind === 'software' ? { applicationCategory: 'MultimediaApplication' } : { genre: work.genres.split(' / ') }),
 		'creator': { '@id': personId },
 		...(work.kind === 'album' ?
 			{
@@ -84,10 +85,11 @@ export function metadata(lang: Language, work?: Work) {
 	const path = work ? workPath(lang, work.slug) : `/${lang}/`;
 	const canonical = absolute(path);
 	const title =
-		work ?
+		work?.kind === 'software' ? `${work.title} — ${work.genres} · ${site.personName}`
+		: work ?
 			`${work.title} — ${work.kind === 'album' ? copy.detail.albumBy : copy.detail.compositionBy} Aidan Wyber`
 		:	copy.seo.title;
-	const description = work ? work.description : copy.seo.description;
+	const description = work ? withoutEmphasis(work.description) : copy.seo.description;
 	const sameAs = Object.values(profiles).flatMap(value =>
 		externalLink(value) ? [externalLink(value)!] : [],
 	);
@@ -167,7 +169,8 @@ export function metadata(lang: Language, work?: Work) {
 				absolute(media(work.image)!)
 			:	absolute(site.sharingImage),
 		imageAlt:
-			work ?
+			work?.kind === 'software' ? work.imageAlt
+			: work ?
 				`${work.score ? copy.scores.preview : work.kind === 'album' ? copy.releases.artwork : copy.media.still}: ${work.title}`
 			:	`${site.personName} — ${copy.hero.headline.join(' ')}`,
 		alternates: (['nl', 'en'] as const).map(language => ({

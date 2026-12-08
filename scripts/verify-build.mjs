@@ -4,7 +4,27 @@ const xml = readFileSync('docs/sitemap.xml', 'utf8');
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
 	match => new URL(match[1]),
 );
-assert.ok(urls.length >= 12, 'Two portfolios, six album pages and four score pages must exist');
+const scoreProjects = JSON.parse(readFileSync('src/data/score-projects.json', 'utf8'));
+assert.ok(urls.length >= 8 + 2 * scoreProjects.length, 'Two portfolios and both languages of all albums and imported scores must exist');
+for (const project of scoreProjects) {
+	assert.ok(existsSync(`src/data/score-metadata/${project.slug}.yaml`), 'The score project metadata was copied');
+	for (const asset of [project.image, ...project.scores.flatMap(score => [score.file, score.recording]).filter(Boolean)]) {
+		assert.ok(existsSync(`docs/assets/scores/${asset}`), `Missing built score asset: ${asset}`);
+	}
+	for (const [lang, section] of [['nl', 'werk'], ['en', 'work']]) {
+		const route = `/${lang}/${section}/${project.slug}/`;
+		assert.ok(urls.some(url => url.pathname === route), `Missing score project route: ${route}`);
+		const html = readFileSync(`docs${route}index.html`, 'utf8');
+		for (const score of project.scores) {
+			const pdf = `/assets/scores/${score.file}`.replaceAll('&', '&amp;');
+			assert.ok(html.includes(`href="${pdf}"`), `Missing score PDF link: ${score.file}`);
+			if (score.recording) {
+				const recording = `/assets/scores/${score.recording}`.replaceAll('&', '&amp;');
+				assert.ok(html.includes(`href="${recording}"`), `Missing recording link: ${score.recording}`);
+			}
+		}
+	}
+}
 assert.equal(
 	new Set(urls.map(String)).size,
 	urls.length,
@@ -13,6 +33,10 @@ assert.equal(
 const entities = new Map();
 const titles = new Set();
 const contactEmail = readFileSync('src/data/site.ts', 'utf8').match(/email: '([^']+)'/)[1];
+const fourierRelease = JSON.parse(readFileSync('docs/assets/downloads/fourier/release.json', 'utf8'));
+assert.ok(existsSync(`docs${fourierRelease.url}`), 'The Fourier manifest points to a packaged ZIP');
+const fourierDownload = `href="${fourierRelease.url}" download="${fourierRelease.filename}"`;
+const fourierScreenshot = 'src="/assets/tools/fourier.png"';
 for (const url of urls) {
 	const html = readFileSync(`docs${url.pathname}index.html`, 'utf8');
 	const lang = url.pathname.split('/')[1];
@@ -81,10 +105,15 @@ for (const url of urls) {
 		}
 	}
 	for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g))
-		assert.ok(existsSync(`docs${decodeURI(match[1])}`), match[1]);
+		assert.ok(existsSync(`docs${decodeURI(match[1]).replaceAll('&amp;', '&')}`), match[1]);
 	assert.ok(!html.includes('react-dom'));
 	assert.ok(!html.includes('your-email@example.com'), 'No placeholder enquiry address');
 	if (url.pathname === `/${lang}/`) {
+		const fourierPath = `/${lang}/${lang === 'nl' ? 'werk' : 'work'}/fourier/`;
+		assert.ok(urls.some(entry => entry.pathname === fourierPath), 'Fourier has a project page in both languages');
+		assert.ok(html.includes(`href="${fourierPath}"`) && html.includes(fourierScreenshot), 'The custom tools card links to its project page and shows the screenshot');
+		assert.ok(html.includes(fourierDownload), 'The Fourier download matches the manifest');
+		assert.ok(html.includes(fourierRelease.name), 'The Fourier download label is rendered');
 		assert.deepEqual([...html.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1]), [contactEmail, contactEmail]);
 		assert.ok(html.includes('id="work"') && html.includes('id="scores"'));
 		assert.ok(!html.includes('id="showreel"') && !html.includes('Editable sample') && !html.includes('Bewerkbaar voorbeeld'));
@@ -104,6 +133,10 @@ for (const url of urls) {
 		}
 	} else {
 		assert.ok(!data['@graph'].some(entity => entity['@type'] === 'FAQPage'), 'Shared FAQ markup is limited to the homepages');
+	}
+	if (url.pathname.endsWith('/fourier/')) {
+		assert.ok(html.includes(fourierDownload) && html.includes(fourierScreenshot), 'The Fourier page shows the current download and screenshot');
+		assert.ok(data['@graph'].some(entity => entity['@type'] === 'SoftwareApplication' && entity.name === 'Fourier VST'));
 	}
 	if (/\/(etudes-voor-cello|de-toekomst-in)\/$/.test(url.pathname)) {
 		assert.ok(!/<a\b[^>]*href="[^"]+\.pdf"[^>]*\sdownload(?:[=\s>])/.test(html), 'Score PDFs are viewed online');

@@ -1,11 +1,16 @@
 import { albums } from '#data/albums';
 import { albumLinks, platformNames, platformOrder } from '#data/albumLinks';
 import { projects } from '#data/projects';
+import { fourier } from '#data/fourier';
+import { scoreProjects, type ScoreFile } from '#data/scoreProjects';
 import { locales, type Language } from '#locales';
 import { externalLink } from './media';
 
 export const workPath = (lang: Language, slug: string) =>
 	`/${lang}/${lang === 'nl' ? 'werk' : 'work'}/${slug}/`;
+
+const scoreAsset = (file: string) => `scores/${file}`;
+
 export function workList(lang: Language) {
 	const copy = locales[lang];
 	return [
@@ -23,6 +28,8 @@ export function workList(lang: Language) {
 			score: undefined as string | undefined,
 			scoreVersion: undefined as string | undefined,
 			scorePages: undefined as number | undefined,
+			scoreFiles: undefined as ScoreFile[] | undefined,
+			credits: undefined as { name: string; role: string }[] | undefined,
 			...copy.albums[album.id],
 			links: platformOrder.flatMap(key => {
 				const url = externalLink(albumLinks[album.id][key]);
@@ -31,6 +38,37 @@ export function workList(lang: Language) {
 					:	[];
 			}),
 		})),
+		...scoreProjects.map(project => {
+			const scoreFiles: ScoreFile[] = project.scores.map(score => ({
+				...score,
+				file: scoreAsset(score.file),
+				title: score.title[lang],
+				instrument: score.instrument?.[lang],
+				recording: score.recording ? scoreAsset(score.recording) : undefined,
+			}));
+			const primary = scoreFiles.find(score => score.part === 'all') ?? scoreFiles[0];
+			return {
+				slug: project.slug,
+				kind: 'composition' as const,
+				practice: project.kind,
+				title: project.title[lang],
+				year: project.year,
+				image: scoreAsset(project.image),
+				tracks: undefined,
+				audio: primary.recording,
+				video: undefined,
+				UPC: undefined,
+				score: primary.file,
+				scoreVersion: undefined,
+				scorePages: scoreFiles.length === 1 ? primary.pages : undefined,
+				scoreFiles,
+				credits: project.credits.map(credit => ({ ...credit, role: credit.role[lang] })),
+				genres: project.instrumentation[lang],
+				description: project.description[lang],
+				details: [] as string[],
+				links: project.links.map(link => ({ name: link.name[lang], url: link.url, platform: undefined })),
+			};
+		}),
 		...projects
 			.filter(project => !project.sample && project.slug)
 			.map(project => ({
@@ -47,6 +85,8 @@ export function workList(lang: Language) {
 				score: project.score,
 				scoreVersion: project.scoreVersion,
 				scorePages: project.scorePages,
+				scoreFiles: undefined,
+				credits: undefined,
 				genres:
 					copy.projects[project.id].instrumentation ||
 					copy.projects[project.id].category,
@@ -63,6 +103,26 @@ export function workList(lang: Language) {
 						]
 					:	[],
 			})),
+		{
+			...fourier,
+			kind: 'software' as const,
+			practice: 'independent' as const,
+			year: undefined,
+			tracks: undefined,
+			audio: undefined,
+			video: undefined,
+			UPC: undefined,
+			score: undefined,
+			scoreVersion: undefined,
+			scorePages: undefined,
+			scoreFiles: undefined,
+			credits: undefined,
+			genres: copy.fourier.category,
+			imageAlt: copy.fourier.imageAlt,
+			description: copy.fourier.description,
+			details: copy.fourier.details,
+			links: [],
+		},
 	];
 }
 export type Work = ReturnType<typeof workList>[number];

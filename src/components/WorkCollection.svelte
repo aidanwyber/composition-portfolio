@@ -3,6 +3,7 @@
 	import { workPath, type Work } from '#lib/catalog';
 	import { media, externalLink } from '#lib/media';
 	import Image from '#components/Image';
+	import EmphasizedText from '#components/EmphasizedText';
 	import ListeningLinks from '#components/ListeningLinks';
 	import SpotifyPlayer from '#components/SpotifyPlayer';
 	import Audio from '#components/Audio';
@@ -67,7 +68,7 @@
 				{:else}
 					<p class="work-meta">{work.genres}</p>
 				{/if}
-				<p class="work-description">{work.description}</p>
+				<p class="work-description"><EmphasizedText text={work.description} /></p>
 				{#if work.details.length}<details class="album-details">
 						<summary>{copy.releases.details}</summary>
 						<div>
@@ -82,7 +83,9 @@
 						title={work.title}
 						listenLabel={copy.releases.listen}
 					/>
-					{#if media(work.score) || externalLink(work.score)}
+					{#if work.scoreFiles && work.scoreFiles.length > 1}
+						<a class="score-button" href={`${workPath(lang, work.slug)}#score-files`}>{copy.scores.viewAll} <span aria-hidden="true">↗</span></a>
+					{:else if media(work.score) || externalLink(work.score)}
 						<a
 							class="score-button"
 							href={media(work.score) || externalLink(work.score)}

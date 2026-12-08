@@ -67,32 +67,30 @@ export const en = {
 		still: 'Project still',
 		videoLabel: 'Video',
 	},
+	fourier: {
+		section: 'Custom tools',
+		category: 'Software synthesizer',
+		download: 'Download',
+		format: 'Includes a VST3 plug-in for music production software and a standalone app for Windows x64.',
+		imageAlt: 'Fourier interface showing the sound layers, waveform editor, script and frequency display',
+		description: 'Fourier is a software synthesizer I built for making sounds from scratch. It builds each note by stacking up to 40 layers of sound.',
+		details: [
+			'Draw two waveforms to give the sound its shape, then choose how each layer blends them, where it sits in stereo, and how it fades in and out. Start with a preset, adjust the controls by hand, or write a short script to make the sound change as you play.',
+		],
+	},
 	scores: {
+		all: 'Full score',
+		part: 'Part',
+		viewAll: 'View all scores',
 		downloadDemo: 'Download demo',
 		demo: 'Listen to demo',
 		title: 'Scores',
 		preview: 'First page of the score',
+		page: 'page',
 		pages: 'pages',
 		newTab: 'Opens in a new tab',
 	},
 	projects: {
-		'etudes-voor-cello': {
-			title: 'Études voor cello',
-			description:
-				'These études began when I started learning to play the cello. From the outset, I wrote exercises for my own practice, bringing playing and composing together. The collection explores different positions, articulations, harmonics, bowing techniques and dynamics.',
-			category: 'Score',
-			instrumentation: 'Cello',
-			role: 'Composer',
-		},
-		'de-toekomst-in': {
-			title: 'Into the future',
-			description:
-				'A composition for two cellos, expressing a sense of moving forward through time.',
-			category: 'Score',
-			instrumentation: 'Two cellos',
-			role: 'Composer',
-		},
-
 		'01': {
 			title: 'Instrumental study',
 			description:
@@ -207,7 +205,7 @@ export const en = {
 			{
 				id: 'scores',
 				question: 'Can I view scores?',
-				answer: 'Yes. A selection of Aidan Wyber’s scores is available to view for free on this website, including Études voor cello and Into the future. Each entry lists the instrumentation and page count. The View score button opens the PDF in a new tab.',
+				answer: 'Yes. You can view a selection of Aidan Wyber’s scores for free on this website. The project pages list the instrumentation, page counts, and any separate parts. Each score opens as a PDF in a new tab.',
 				target: 'scores',
 				link: 'View the scores',
 			},

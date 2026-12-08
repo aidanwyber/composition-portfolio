@@ -2,6 +2,7 @@
 	import Shell from '#components/Shell';
 	import Seo from '#components/Seo';
 	import Image from '#components/Image';
+	import EmphasizedText from '#components/EmphasizedText';
 	import Audio from '#components/Audio';
 	import ScoreDemo from '#components/ScoreDemo';
 	import Video from '#components/Video';
@@ -9,22 +10,56 @@
 	import SpotifyPlayer from '#components/SpotifyPlayer';
 	import { media, externalLink } from '#lib/media';
 	import WorkMetadata from '#components/WorkMetadata';
+	import FourierDownload from '#components/FourierDownload';
 	let { data } = $props();
 	const copy = $derived(data.copy);
 	const work = $derived(data.work);
 	const score = $derived(media(work.score) || externalLink(work.score));
+	const primary = $derived(work.scoreFiles?.[0]);
+	const showScoreFiles = $derived(work.scoreFiles && primary && (
+		work.scoreFiles.length > 1 || primary.part === 'part' || primary.title !== work.title ||
+		!work.credits?.some(credit => credit.name === primary.composer)
+	));
 </script>
+
+{#snippet scoreActions(url: string | undefined, title: string, audio: string | undefined)}
+	{#if url}
+		<a class="score-button" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${copy.work.score}: ${title} — ${copy.scores.newTab}`}>{copy.work.score} <span aria-hidden="true">↗</span></a>
+	{/if}
+	{#if media(audio)}
+		<a class="score-button demo-download" href={media(audio)} download aria-label={`${copy.scores.downloadDemo}: ${title}`}>
+			{copy.scores.downloadDemo} <span aria-hidden="true">↓</span>
+		</a>
+	{/if}
+{/snippet}
+
+{#snippet description()}
+	<p><EmphasizedText text={work.description} /></p>
+	{#each work.details as paragraph}<p>{paragraph}</p>{/each}
+{/snippet}
 
 <Seo lang={data.lang} {work} />
 <Shell lang={data.lang} {copy} slug={work.slug}>
 	<main id="main" class="container work-detail" tabindex="-1">
 		<a
 			class="detail-back"
-			href={`/${data.lang}/#${work.score ? 'scores' : 'releases'}`}
+			href={`/${data.lang}/#${work.kind === 'software' ? 'tools' : work.score ? 'scores' : 'releases'}`}
 			>← {copy.detail.back}</a
 		>
 		<h1>{work.title}</h1>
 		<WorkMetadata {work} {copy} />
+		{#if work.kind === 'software'}
+		<div class="detail-layout software-detail">
+			<div class="detail-prose">
+				{@render description()}
+				{#if data.fourierRelease}
+					<p>{copy.fourier.format}</p>
+					<div class="album-links"><FourierDownload release={data.fourierRelease} label={copy.fourier.download} /></div>
+				{/if}
+			</div>
+			<Image file={work.image} alt={work.imageAlt} width={work.width} height={work.height} className="detail-image" />
+		</div>
+		{:else}
 		<div class="detail-layout">
 			{#if work.image}<div class="detail-artwork">
 					<Image
@@ -40,20 +75,14 @@
 					/>
 				</div>{/if}
 			<div class="detail-prose">
-				<p>{work.description}</p>
-				{#each work.details as paragraph}<p>{paragraph}</p>{/each}
+				{@render description()}
 				<div class="album-links">
 					<ListeningLinks
 						links={work.links}
 						title={work.title}
 						listenLabel={copy.releases.listen}
-					/>{#if score}<a class="score-button" href={score} target="_blank" rel="noopener noreferrer" aria-label={`${copy.work.score}: ${work.title} — ${copy.scores.newTab}`}>{copy.work.score} <span aria-hidden="true">↗</span></a>{/if}
-					{#if work.score && media(work.audio)}
-						<a class="score-button demo-download" href={media(work.audio)} download
-							aria-label={`${copy.scores.downloadDemo}: ${work.title}`}>
-							{copy.scores.downloadDemo} <span aria-hidden="true">↓</span>
-						</a>
-					{/if}
+					/>
+					{#if work.score && !showScoreFiles}{@render scoreActions(score, work.title, work.audio)}{/if}
 				</div>
 				<SpotifyPlayer
 					url={work.links.find(link => link.platform === 'spotify')
@@ -61,7 +90,21 @@
 					title={work.title}
 					{copy}
 				/>
-				{#if work.audio && work.score}
+				{#if showScoreFiles && work.scoreFiles}
+					<section class="score-files" id="score-files" aria-labelledby="score-files-heading">
+						<h2 class="catalogue-subheading" id="score-files-heading">{copy.scores.title}</h2>
+						<ul>
+							{#each work.scoreFiles as file (file.file)}
+								<li>
+									<h3>{file.title}</h3>
+									<p class="detail-meta">{file.composer} · {copy.scores[file.part]}{file.instrument ? ` (${file.instrument})` : ''} · {file.pages} {file.pages === 1 ? copy.scores.page : copy.scores.pages}</p>
+									<div class="album-links">{@render scoreActions(media(file.file), file.title, file.recording)}</div>
+									{#if file.recording}<ScoreDemo file={file.recording} title={file.title} {copy} />{/if}
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{:else if work.audio && work.score}
 					<ScoreDemo file={work.audio} title={work.title} {copy} />
 				{:else if work.audio}<div
 						class="detail-audio"
@@ -88,5 +131,14 @@
 					</details>{/if}
 			</div>
 		</div>
+		{/if}
 	</main>
 </Shell>
+
+<style>
+	.software-detail { grid-template-columns: minmax(0, 1050px); }
+	.software-detail .detail-prose { max-width: 68ch; }
+	.score-files { margin-top: var(--space-text); }
+	.score-files ul { display: grid; gap: var(--space-text); list-style: none; padding: 0; }
+	.score-files h3 { font-weight: 500; }
+</style>
