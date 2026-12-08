@@ -2,8 +2,8 @@ export const fourier = {
 	slug: 'fourier',
 	title: 'Fourier VST',
 	image: 'tools/fourier.png',
-	width: 1557,
-	height: 884,
+	width: 1183,
+	height: 807,
 };
 
 export interface FourierRelease {

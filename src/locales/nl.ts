@@ -59,7 +59,8 @@ export const nl: Copy = {
 		project: 'Bekijk project',
 	},
 	media: {
-		audioUnavailable: 'De audio kon niet worden geladen. Probeer het later opnieuw.',
+		audioUnavailable:
+			'De audio kon niet worden geladen. Probeer het later opnieuw.',
 		recording: 'Opname volgt',
 		video: 'Video volgt',
 		unsupported: 'Je browser ondersteunt het afspelen van video niet.',
@@ -71,13 +72,21 @@ export const nl: Copy = {
 		section: 'Eigen tools',
 		category: 'Softwaresynthesizer',
 		download: 'Download',
-		format: 'Bevat een VST3-plug-in voor muzieksoftware en een zelfstandig programma voor Windows x64.',
-		imageAlt: 'Fourier-interface met klanklagen, golfvormeditor, script en frequentieweergave',
+		format: 'De download voor Windows x64 bevat de VST3-plug-in, het zelfstandige programma (.exe) en installatie-instructies.',
+		imageAlt:
+			'Fourier-interface met klanklagen, golfvormeditor, script en schermtoetsenbord',
 		description:
-			'Fourier is een softwaresynthesizer die ik heb gebouwd om zelf klanken te maken. Elke noot bestaat uit maximaal 40 klanklagen die samen één geluid vormen.',
-		details: [
-			'Teken twee golfvormen om de klank vorm te geven. Bepaal vervolgens per laag hoe die vormen mengen, waar de laag in het stereobeeld klinkt en hoe die opkomt en uitklinkt. Begin met een preset, stel de knoppen zelf in of schrijf een kort script om de klank tijdens het spelen te laten veranderen.',
-		],
+			'Maak een klank die past bij het stuk waaraan je werkt. Geef een melodie een eigen stem of bouw spanning op met een aangehouden toon die langzaam van kleur verandert.',
+		details: ['Ik heb Fourier gebouwd als vibe-codingproject.'],
+		manual: {
+			title: 'Korte handleiding',
+			steps: [
+				'Pak de ZIP uit. Open Fourier.exe in de map Standalone, of volg Read me.txt om de VST3-plug-in in je muzieksoftware te installeren.',
+				'Kies een klank via Load preset en probeer die uit op het toetsenbord onderaan.',
+				'Kies golfvorm A of B en teken met Freehand of Points. Selecteer een laag en draai aan Morph om A en B te mengen.',
+				'Klik op Example en daarna op Apply. Houd een noot aan om te horen hoe de klank verandert. Met het vraagteken open je de scripthulp.',
+			],
+		},
 	},
 	scores: {
 		all: 'Volledige partituur',
@@ -170,7 +179,10 @@ export const nl: Copy = {
 	contact: {
 		title: 'Contact',
 		headline: ['Welk verhaal vraagt', 'om muziek?'],
-		supporting: ['Vertel me over je project.', 'Een eerste idee of ruwe montage is genoeg.'],
+		supporting: [
+			'Vertel me over je project.',
+			'Een eerste idee of ruwe montage is genoeg.',
+		],
 		action: 'Bespreek je project',
 		socials: 'Sociale profielen',
 	},
@@ -186,7 +198,8 @@ export const nl: Copy = {
 			},
 			{
 				id: 'commissions',
-				question: 'Kan ik muziek laten componeren voor film of animatie?',
+				question:
+					'Kan ik muziek laten componeren voor film of animatie?',
 				answer: 'Aidan Wyber is beschikbaar voor originele muziek bij film, animatie en andere visuele projecten. Neem contact op om je idee, de gewenste sfeer en de planning te bespreken. Een eerste idee of ruwe montage is genoeg om het gesprek te beginnen.',
 				target: 'contact',
 				link: 'Bespreek je project',

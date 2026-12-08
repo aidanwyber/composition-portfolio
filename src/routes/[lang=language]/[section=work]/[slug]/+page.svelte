@@ -58,6 +58,12 @@
 				{/if}
 			</div>
 			<Image file={work.image} alt={work.imageAlt} width={work.width} height={work.height} className="detail-image" />
+			<section class="detail-prose fourier-manual" aria-labelledby="fourier-manual-heading">
+				<h2 class="catalogue-subheading" id="fourier-manual-heading">{copy.fourier.manual.title}</h2>
+				<ol>
+					{#each copy.fourier.manual.steps as step}<li>{step}</li>{/each}
+				</ol>
+			</section>
 		</div>
 		{:else}
 		<div class="detail-layout">
@@ -138,6 +144,8 @@
 <style>
 	.software-detail { grid-template-columns: minmax(0, 1050px); }
 	.software-detail .detail-prose { max-width: 68ch; }
+	.fourier-manual ol { padding-inline-start: 1.5em; }
+	.fourier-manual li + li { margin-top: var(--space-inline); }
 	.score-files { margin-top: var(--space-text); }
 	.score-files ul { display: grid; gap: var(--space-text); list-style: none; padding: 0; }
 	.score-files h3 { font-weight: 500; }

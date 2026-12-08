@@ -71,12 +71,21 @@ export const en = {
 		section: 'Custom tools',
 		category: 'Software synthesizer',
 		download: 'Download',
-		format: 'Includes a VST3 plug-in for music production software and a standalone app for Windows x64.',
-		imageAlt: 'Fourier interface showing the sound layers, waveform editor, script and frequency display',
-		description: 'Fourier is a software synthesizer I built for making sounds from scratch. It builds each note by stacking up to 40 layers of sound.',
+		format: 'The Windows x64 download includes the VST3 plug-in, standalone app (.exe), and installation instructions.',
+		imageAlt: 'Fourier interface showing the sound layers, waveform editor, script and on-screen keyboard',
+		description: 'Make a sound that fits the piece you’re working on. Give a melody its own voice or build tension with a sustained note that slowly changes colour.',
 		details: [
-			'Draw two waveforms to give the sound its shape, then choose how each layer blends them, where it sits in stereo, and how it fades in and out. Start with a preset, adjust the controls by hand, or write a short script to make the sound change as you play.',
+			'I built Fourier as a vibe-coding project.',
 		],
+		manual: {
+			title: 'Quick start',
+			steps: [
+				'Extract the ZIP. Open Fourier.exe in the Standalone folder, or follow Read me.txt to install the VST3 plug-in in your music software.',
+				'Choose a sound from Load preset and try it on the keyboard at the bottom.',
+				'Select waveform A or B and draw with Freehand or Points. Select a layer and turn Morph to blend A and B.',
+				'Click Example, then Apply. Hold a note to hear the sound change. Use the question mark button for scripting help.',
+			],
+		},
 	},
 	scores: {
 		all: 'Full score',
