@@ -3,6 +3,7 @@ import { albumLinks, platformNames, platformOrder } from '#data/albumLinks';
 import { projects } from '#data/projects';
 import { fourier } from '#data/fourier';
 import { scoreProjects, type ScoreFile } from '#data/scoreProjects';
+import { site } from '#data/site';
 import { locales, type Language } from '#locales';
 import { externalLink } from './media';
 
@@ -126,6 +127,13 @@ export function workList(lang: Language) {
 	];
 }
 export type Work = ReturnType<typeof workList>[number];
+
+export function workCreditNames(work: Work): string[] {
+	return work.credits?.length
+		? [...new Set(work.credits.map(credit => credit.name))]
+		: [site.personName];
+}
+
 export const indexablePaths = () =>
 	(['nl', 'en'] as const).flatMap(lang => [
 		`/${lang}/`,

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Copy } from '#locales';
-	import type { Work } from '#lib/catalog';
-	import { site } from '#data/site';
+	import { workCreditNames, type Work } from '#lib/catalog';
 	let { work, copy, className = 'detail-meta' }: {
 		work: Work; copy: Copy; className?: string;
 	} = $props();
@@ -9,7 +8,7 @@
 
 <p class={className}>
 	<span class="detail-meta-group" title={work.credits?.map(credit => `${credit.name} (${credit.role})`).join(', ')}>
-		{work.credits?.map(credit => credit.name).join(', ') || site.personName}<span aria-hidden="true">·</span>
+		{workCreditNames(work).join(', ')}<span aria-hidden="true">·</span>
 	</span>
 	{#if !work.score && work.year}
 		<span class="detail-meta-group"><time datetime={String(work.year)}>{work.year}</time><span aria-hidden="true">·</span></span>

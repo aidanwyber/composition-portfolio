@@ -9,16 +9,18 @@
 	import ListeningLinks from '#components/ListeningLinks';
 	import SpotifyPlayer from '#components/SpotifyPlayer';
 	import { media, externalLink } from '#lib/media';
+	import { workCreditNames } from '#lib/catalog';
 	import WorkMetadata from '#components/WorkMetadata';
 	import FourierDownload from '#components/FourierDownload';
 	let { data } = $props();
 	const copy = $derived(data.copy);
 	const work = $derived(data.work);
+	const creditNames = $derived(workCreditNames(work));
 	const score = $derived(media(work.score) || externalLink(work.score));
 	const primary = $derived(work.scoreFiles?.[0]);
 	const showScoreFiles = $derived(work.scoreFiles && primary && (
 		work.scoreFiles.length > 1 || primary.part === 'part' || primary.title !== work.title ||
-		!work.credits?.some(credit => credit.name === primary.composer)
+		!creditNames.includes(primary.composer)
 	));
 </script>
 
@@ -103,7 +105,11 @@
 							{#each work.scoreFiles as file (file.file)}
 								<li>
 									<h3>{file.title}</h3>
-									<p class="detail-meta">{file.composer} · {copy.scores[file.part]}{file.instrument ? ` (${file.instrument})` : ''} · {file.pages} {file.pages === 1 ? copy.scores.page : copy.scores.pages}</p>
+									<p class="detail-meta">
+										{#if !creditNames.includes(file.composer)}{file.composer} · {/if}
+										{copy.scores[file.part]}{file.instrument ? ` (${file.instrument})` : ''} ·
+										{file.pages} {file.pages === 1 ? copy.scores.page : copy.scores.pages}
+									</p>
 									<div class="album-links">{@render scoreActions(media(file.file), file.title, file.recording)}</div>
 									{#if file.recording}<ScoreDemo file={file.recording} title={file.title} {copy} />{/if}
 								</li>
